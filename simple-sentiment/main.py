@@ -89,7 +89,7 @@ df = pd.read_excel("simple-sentiment/report.xlsx")
 comments = df['Kindly share your overall experience with Leadway during your policy term:'].tolist()
 
 client = OpenAI(
-    base_url='https://ollama.com/v1',
+    base_url=os.getenv('OLLAMA_BASE_URL'),
     api_key=os.getenv('OLLAMA_API_KEY')
 )
 
