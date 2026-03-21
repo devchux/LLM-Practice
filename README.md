@@ -1,10 +1,11 @@
 # LLM Practice
 
-This repository contains three simple python-based LLM projects that leverage the OpenAI Python SDK to interact with varying endpoints.
+This repository contains four simple python-based LLM projects that leverage the OpenAI Python SDK to interact with varying endpoints.
 
 1. **`gradio-assistant`**: A web-based prompt-response AI interface with streaming capabilities built with Gradio.
 2. **`gradio-chat`**: A fully-fledged conversational AI web interface leveraging Gradio's specialized ChatInterface to maintain chat history.
 3. **`simple-sentiment`**: A script for processing customer feedback from an Excel sheet to perform structured sentiment analysis.
+4. **`weather-ai`**: A weather forecasting AI assistant capable of performing functional tool calls to external REST APIs for fetching weather data.
 
 ---
 
@@ -37,6 +38,7 @@ This repository contains three simple python-based LLM projects that leverage th
    ```env
    OLLAMA_API_KEY=your_api_key_here
    OLLAMA_BASE_URL=https://ollama.com/v1 # Replace with your target endpoint
+   WEATHER_URL=http://goweather.xyz/weather/ # Used for the weather-ai project
    ```
 
 ---
@@ -68,3 +70,12 @@ A script that ingests an Excel dataset at `simple-sentiment/report.xlsx`, analyz
 ```bash
 python simple-sentiment/main.py
 ```
+
+### 4. Weather AI (`weather-ai`)
+An LLM powered interface that utilizes function calling to dynamically fetch live weather forecasts from a public REST API based on the user's queries.
+
+**Execution:**
+```bash
+python weather-ai/main.py
+```
+*After running the command, check your terminal for the local URL (typically `http://localhost:7860`).*
