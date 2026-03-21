@@ -13,8 +13,7 @@ client = OpenAI(
 system_message = "You are a helpful assistant that responds in markdown without code blocks."
 
 def message_gpt(message):
-    response = client.chat.completions.create(
-        messages=[
+    messages=[
         {
             'role': 'system',
             'content': system_message,
@@ -23,10 +22,16 @@ def message_gpt(message):
             'role': 'user',
             'content': message,
         }
-    ],
+    ]
+    response = client.chat.completions.create(
+      messages=messages,
     model='gpt-oss:20b',
+    stream=True
     )
-    return response.choices[0].message.content
+    full_response = ""
+    for chunk in response:
+        full_response += chunk.choices[0].delta.content
+        yield full_response
 
 demo = gr.Interface(
     fn=message_gpt,
