@@ -1,9 +1,10 @@
 # LLM Practice
 
-This repository contains two simple python-based LLM projects that leverage the OpenAI Python SDK to interact with varying endpoints.
+This repository contains three simple python-based LLM projects that leverage the OpenAI Python SDK to interact with varying endpoints.
 
-1. **`gradio-chat`**: A web-based conversational AI interface built with Gradio.
-2. **`simple-sentiment`**: A script for processing customer feedback from an Excel sheet to perform structured sentiment analysis.
+1. **`gradio-assistant`**: A web-based prompt-response AI interface with streaming capabilities built with Gradio.
+2. **`gradio-chat`**: A fully-fledged conversational AI web interface leveraging Gradio's specialized ChatInterface to maintain chat history.
+3. **`simple-sentiment`**: A script for processing customer feedback from an Excel sheet to perform structured sentiment analysis.
 
 ---
 
@@ -42,16 +43,25 @@ This repository contains two simple python-based LLM projects that leverage the 
 
 ## Running the Projects
 
-### 1. Gradio Chat (`gradio-chat`)
-A web interface acting as a general-purpose AI chat assistant.
+### 1. Gradio Assistant (`gradio-assistant`)
+A web interface acting as a general-purpose prompt-response AI assistant, featuring streaming responses and prompt examples.
+
+**Execution:**
+```bash
+python gradio-assistant/main.py
+```
+*After running the command, check your terminal for the local URL (typically `http://localhost:7860`) to view the UI in your web browser.*
+
+### 2. Gradio Chat (`gradio-chat`)
+A comprehensive conversational interface built with Gradio's `ChatInterface`. It preserves chat history and context throughout the conversation, and features streaming responses.
 
 **Execution:**
 ```bash
 python gradio-chat/main.py
 ```
-*After running the command, check your terminal for the local URL (typically `http://localhost:7860`) to view the UI in your web browser.*
+*After running the command, check your terminal for the local URL.*
 
-### 2. Simple Sentiment Analysis (`simple-sentiment`)
+### 3. Simple Sentiment Analysis (`simple-sentiment`)
 A script that ingests an Excel dataset at `simple-sentiment/report.xlsx`, analyzes customer feedback, and outputs a formatted JSON summary containing key issues, overall sentiment distribution, and themes directly into the terminal.
 
 **Execution:**
